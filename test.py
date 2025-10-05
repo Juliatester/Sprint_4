@@ -90,3 +90,40 @@ class TestBooksCollector:
     def test_get_genre_of_nonexistent_book(self):
         collector = BooksCollector()
         assert collector.get_book_genre('Несуществующая книга') is None
+
+    def test_get_books_genre_method(self):
+        collector = BooksCollector()        
+        collector.add_new_book('Книга 1')
+        collector.set_book_genre('Книга 1', 'Фантастика')
+        collector.add_new_book('Книга 2')
+        collector.set_book_genre('Книга 2', 'Детективы')        
+        expected_genres = {
+            'Книга 1': 'Фантастика',
+            'Книга 2': 'Детективы'
+        }
+        assert collector.get_books_genre() == expected_genres
+
+    def test_get_books_genre_empty_collection(self):
+        collector = BooksCollector()
+        assert collector.get_books_genre() == {}
+
+    def test_get_books_genre_books_without_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('Книга без жанра 1')
+        collector.add_new_book('Книга без жанра 2')        
+        expected_genres = {
+            'Книга без жанра 1': '',
+            'Книга без жанра 2': ''
+        }
+        assert collector.get_books_genre() == expected_genres
+
+    def test_get_book_genre_existing_book(self):
+        collector = BooksCollector()
+        collector.add_new_book('Книга 1')
+        collector.set_book_genre('Книга 1', 'Фантастика')        
+        assert collector.get_book_genre('Книга 1') == 'Фантастика'
+
+    def test_get_book_genre_book_without_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('Книга без жанра')    
+        assert collector.get_book_genre('Книга без жанра') == ''
